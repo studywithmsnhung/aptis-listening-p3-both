@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudywithNhun - Aptis Listening Part 3 Quiz</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: { 50: '#F5FCFB', 100: '#EAF8F5', 200: '#DCEEEA', 500: '#35B7A4', 600: '#2BAE9A', 700: '#208A7A', 800: '#156B5F' },
+                        ink: { 400: '#9CA3AF', 500: '#6B7280', 700: '#374151', 800: '#1F2937', 900: '#111827' },
+                        danger: { 50: '#FEF2F2', 100: '#FEE2E2', 200: '#FECACA', 300: '#FCA5A5', 400: '#F87171', 500: '#EF4444', 600: '#DC2626', 700: '#B91C1C', 800: '#991B1B' },
+                        surface: '#FFFFFF', paper: '#FAFCFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFCFC; color: #374151; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #DCEEEA; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #35B7A4; }
+        .app-container { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .main-layout { display: flex; flex: 1; overflow: hidden; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const groupedData = [
+            {
+                topic: "Changes in the workplace",
+                questions: [
+                    { opinion: "Continuity is important", answer: "Man" },
+                    { opinion: "Job security can't be guaranteed", answer: "Woman" },
+                    { opinion: "Job satisfaction is important motivator", answer: "Both" },
+                    { opinion: "Technology is good for the economy", answer: "Man" }
+                ]
+            },
+            {
+                topic: "Actors",
+                questions: [
+                    { opinion: "Auditions are the most important of casting", answer: "Woman" },
+                    { opinion: "Actors respond best to a strong script", answer: "Man" },
+                    { opinion: "Theatre acting and movie acting require different skills", answer: "Both" },
+                    { opinion: "Actors need to be praised", answer: "Both" }
+                ]
+            },
+            {
+                topic: "Beauty",
+                questions: [
+                    { opinion: "People share the very similar ideas about beauty", answer: "Man" },
+                    { opinion: "Views of beauty change over time", answer: "Woman" },
+                    { opinion: "Beauty can be found in unlikely places", answer: "Both" },
+                    { opinion: "Traditional ideas of beauty are going to change", answer: "Woman" }
+                ]
+            },
+            {
+                topic: "Internet",
+                questions: [
+                    { opinion: "There is too much information on the internet", answer: "Woman" },
+                    { opinion: "Using internet requires skills", answer: "Both" },
+                    { opinion: "The internet is changing the way we think", answer: "Man" },
+                    { opinion: "Internet has made people less patient", answer: "Both" }
+                ]
+            },
+            {
+                topic: "Urban farming",
+                questions: [
+                    { opinion: "Living space is more important than farming space", answer: "Woman" },
+                    { opinion: "Urban farming sites can be visually appealing", answer: "Both" },
+                    { opinion: "Urban farming can benefit local economics", answer: "Man" },
+                    { opinion: "Urban farming cannot meet food needs / Farming space is in need of more food", answer: "Woman" }
+                ]
+            },
+            {
+                topic: "Information and Technology",
+                questions: [
+                    { opinion: "The future generation will fail to cope with new information", answer: "Man" },
+                    { opinion: "The information revolution will be good for the economy", answer: "Woman" },
+                    { opinion: "No computer is superior to the human brain", answer: "Woman" },
+                    { opinion: "More should be done to protect individual privacy", answer: "Both" }
+                ]
+            },
+            {
+                topic: "University and Technology",
+                questions: [
+                    { opinion: "Technology helps make education more accessible", answer: "Both" },
+                    { opinion: "Social interaction is important", answer: "Man" },
+                    { opinion: "The diverse curriculum is not an advantage", answer: "Woman" },
+                    { opinion: "University competition should be encouraged", answer: "Man" }
+                ]
+            },
+            {
+                topic: "Politics",
+                questions: [
+                    { opinion: "Young people are becoming more interested in politics", answer: "Both" },
+                    { opinion: "Social media has changed political activism", answer: "Woman" },
+                    { opinion: "People are better informed political issues", answer: "Man" },
+                    { opinion: "More women are likely to participate in politics", answer: "Both" }
+                ]
+            },
+            {
+                topic: "Music and Singers",
+                questions: [
+                    { opinion: "Singers play a good role for young people", answer: "Woman" },
+                    { opinion: "Taste in music is a highly personal thing", answer: "Both" },
+                    { opinion: "Music is a universal language", answer: "Man" },
+                    { opinion: "Music can manipulate people's feelings", answer: "Both" }
+                ]
+            },
+            {
+                topic: "Art",
+                questions: [
+                    { opinion: "Art is only suitable for the privileged few", answer: "Man" },
+                    { opinion: "The government should invest more in arts", answer: "Woman" },
+                    { opinion: "Children should be exposed to art early", answer: "Both" },
+                    { opinion: "In the future, art will become more accessible", answer: "Woman" }
+                ]
+            },
+            {
+                topic: "Local Center",
+                questions: [
+                    { opinion: "Exhibitions should be different and diverse", answer: "Man" },
+                    { opinion: "Traditional customs are gradually losing their significance", answer: "Both" },
+                    { opinion: "Local festivals will disappear soon in the near future", answer: "Woman" },
+                    { opinion: "Schools are important to shaping future generations", answer: "Woman" }
+                ]
+            },
+            {
+                topic: "Community",
+                questions: [
+                    { opinion: "Building design can influence people's behavior", answer: "Both" },
+                    { opinion: "Technology has changed how community forms", answer: "Both" },
+                    { opinion: "Creating community can take time", answer: "Woman" },
+                    { opinion: "Work communities and social communities are the same", answer: "Man" }
+                ]
+            }
+        ];
+
+        const Icons = {
+            Menu: () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>,
+            Check: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>,
+            X: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>,
+            RefreshCw: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>,
+            BookOpen: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>,
+            Target: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        };
+
+        const { useState, useRef } = React;
+
+        const App = () => {
+            const [answers, setAnswers] = useState({});
+            const [sidebarOpen, setSidebarOpen] = useState(false);
+            const [activeTab, setActiveTab] = useState('review'); // 'review' | 'quiz'
+            
+            const mainScrollRef = useRef(null);
+            
+            // Tính tổng số câu có đáp án là "Both" trong toàn bộ dữ liệu
+            const totalBothQuestions = groupedData.reduce((acc, group) => {
+                return acc + group.questions.filter(q => q.answer === 'Both').length;
+            }, 0);
+
+            // Xử lý khi user chọn một câu (đoán nó là Both)
+            const handleSelect = (groupIndex, questionIndex) => {
+                const key = `${groupIndex}-${questionIndex}`;
+                if (!answers[key]) {
+                    setAnswers(prev => ({
+                        ...prev,
+                        [key]: true
+                    }));
+                }
+            };
+
+            const handleReset = () => {
+                setAnswers({});
+                if(mainScrollRef.current) {
+                    mainScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            };
+
+            const scrollToTopic = (index) => {
+                const element = document.getElementById(`topic-${index}`);
+                if (element && mainScrollRef.current) {
+                    const topPos = element.offsetTop - 20; 
+                    mainScrollRef.current.scrollTo({ top: topPos, behavior: 'smooth' });
+                }
+                setSidebarOpen(false); 
+            };
+
+            const handleTabSwitch = (tab) => {
+                setActiveTab(tab);
+                if(mainScrollRef.current) {
+                    mainScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            };
+
+            // Tính toán tiến độ và điểm số
+            let globalScore = 0; // Số câu "Both" đoán đúng
+            let globalMistakes = 0; // Số câu đoán sai
+
+            const topicsWithScores = groupedData.map((group, gIdx) => {
+                let topicScore = 0;
+                let topicMistakes = 0;
+                let totalTopicBoth = group.questions.filter(q => q.answer === 'Both').length;
+                
+                group.questions.forEach((q, qIdx) => {
+                    const isSelected = answers[`${gIdx}-${qIdx}`];
+                    if (isSelected) {
+                        if (q.answer === 'Both') {
+                            topicScore++;
+                        } else {
+                            topicMistakes++;
+                        }
+                    }
+                });
+
+                globalScore += topicScore;
+                globalMistakes += topicMistakes;
+
+                return {
+                    ...group,
+                    topicScore,
+                    topicMistakes,
+                    totalTopicBoth
+                };
+            });
+
+            const progressPercentage = Math.round((globalScore / totalBothQuestions) * 100) || 0;
+            const accuracy = (globalScore + globalMistakes) > 0 ? Math.round((globalScore / (globalScore + globalMistakes)) * 100) : 0;
+            const hasStarted = Object.keys(answers).length > 0;
+
+            return (
+                <div className="app-container">
+                    {/* Header */}
+                    <header className="h-14 bg-surface border-b border-teal-200 flex items-center justify-between px-4 z-40 shrink-0">
+                        <div className="flex items-center gap-3">
+                            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1.5 text-ink-500 hover:text-ink-800 lg:hidden">
+                                <Icons.Menu />
+                            </button>
+                            <div>
+                                <h1 className="font-bold text-teal-700 text-lg leading-tight">StudywithNhun</h1>
+                                <p className="text-[11px] uppercase text-ink-400 font-semibold tracking-wider">Your language partner</p>
+                            </div>
+                        </div>
+                        <div className="flex-1 px-4 flex justify-end">
+                            <span className="hidden sm:inline-block px-3 py-1 bg-teal-50 text-teal-700 text-xs font-semibold rounded border border-teal-200">
+                                Luyện tập: Tìm đáp án "Both"
+                            </span>
+                        </div>
+                    </header>
+
+                    <div className="main-layout relative">
+                        {/* Overlay Sidebar cho màn hình nhỏ */}
+                        {sidebarOpen && <div className="fixed inset-0 bg-ink-900/20 z-20 lg:hidden backdrop-blur-sm transition-opacity" onClick={() => setSidebarOpen(false)} />}
+                        
+                        {/* Sidebar (Mục lục các chủ đề) */}
+                        <aside className={`absolute lg:relative z-30 h-full w-72 bg-paper border-r border-teal-200 flex flex-col transition-transform duration-300 ease-in-out shrink-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+                            <div className="px-5 py-4 border-b border-teal-200 bg-surface">
+                                <span className="text-xs font-semibold text-ink-500 uppercase tracking-wider">Danh mục 12 Chủ đề</span>
+                            </div>
+                            <div className="flex-1 overflow-y-auto py-3">
+                                <ul className="space-y-0.5">
+                                    {topicsWithScores.map((group, idx) => (
+                                        <li key={idx}>
+                                            <button 
+                                                onClick={() => scrollToTopic(idx)} 
+                                                className="w-full flex items-center justify-between px-5 py-3 text-sm transition-colors border-l-4 border-transparent text-ink-700 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-500 font-medium"
+                                            >
+                                                <span className="text-left truncate mr-2">{idx + 1}. {group.topic}</span>
+                                                {/* Hiện tiến độ tìm Both ở tab Quiz */}
+                                                {activeTab === 'quiz' && (
+                                                    <span className={`text-[10px] px-1.5 py-0.5 rounded-sm font-bold ${group.topicScore === group.totalTopicBoth ? 'bg-teal-100 text-teal-700' : 'bg-ink-100 text-ink-600'}`}>
+                                                        {group.topicScore}/{group.totalTopicBoth}
+                                                    </span>
+                                                )}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </aside>
+
+                        {/* Main Content */}
+                        <main className="flex-1 overflow-y-auto bg-surface relative scroll-smooth" ref={mainScrollRef}>
+                            
+                            {/* Tabs Navigation */}
+                            <div className="sticky top-0 z-10 bg-surface/95 backdrop-blur-sm border-b border-teal-200 px-4 md:px-8 lg:px-12 pt-4">
+                                <div className="max-w-5xl mx-auto flex gap-6">
+                                    <button 
+                                        onClick={() => handleTabSwitch('review')}
+                                        className={`pb-3 text-sm sm:text-base font-bold flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'review' ? 'border-teal-600 text-teal-700' : 'border-transparent text-ink-500 hover:text-teal-600'}`}
+                                    >
+                                        <Icons.BookOpen /> Ôn tập trước
+                                    </button>
+                                    <button 
+                                        onClick={() => handleTabSwitch('quiz')}
+                                        className={`pb-3 text-sm sm:text-base font-bold flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'quiz' ? 'border-teal-600 text-teal-700' : 'border-transparent text-ink-500 hover:text-teal-600'}`}
+                                    >
+                                        <Icons.Target /> Luyện phản xạ
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="p-4 md:p-8 lg:p-12 max-w-5xl mx-auto">
+                                
+                                {/* Header Info theo từng Tab */}
+                                {activeTab === 'review' ? (
+                                    <div className="mb-8 bg-teal-50 border border-teal-200 rounded-xl p-5 flex items-start gap-4 shadow-sm">
+                                        <div className="p-2 bg-teal-100 text-teal-600 rounded-lg shrink-0">
+                                            <Icons.BookOpen />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-bold text-teal-800 text-lg">Chế độ Ôn tập</h3>
+                                            <p className="text-sm text-teal-700 mt-1 leading-relaxed">
+                                                Dưới đây là danh sách đầy đủ các câu hỏi và đáp án. Các đáp án <strong>"Both"</strong> đã được làm nổi bật. Hãy ghi nhớ trước khi chuyển sang tab <button onClick={() => handleTabSwitch('quiz')} className="underline font-semibold hover:text-teal-900">Luyện phản xạ</button> để thử thách bản thân nhé!
+                                            </p>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <div className="mb-6">
+                                        <div className="mb-4 text-teal-700 text-sm font-medium bg-teal-50 p-3 rounded-lg border border-teal-100 flex items-center gap-2">
+                                            <span className="text-teal-500"><Icons.Target /></span>
+                                            <span><strong>Nhiệm vụ:</strong> Hãy tìm và chọn những quan điểm mà bạn cho là đáp án "Both".</span>
+                                        </div>
+                                        
+                                        <div className="bg-white border border-teal-200 rounded-xl shadow-sm overflow-hidden">
+                                            <div className="p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+                                                <div className="w-full sm:flex-1">
+                                                    <h3 className="text-lg font-bold text-teal-800 mb-1">Tiến độ tìm "Both"</h3>
+                                                    <div className="flex justify-between text-sm text-ink-600 mb-2">
+                                                        <span>Đã tìm thấy: {globalScore}/{totalBothQuestions} câu</span>
+                                                        <span className="font-semibold">{progressPercentage}%</span>
+                                                    </div>
+                                                    <div className="w-full bg-teal-100 rounded-full h-2.5">
+                                                        <div className="bg-teal-500 h-2.5 rounded-full transition-all duration-500" style={{ width: `${progressPercentage}%` }}></div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="flex gap-8 items-center border-t sm:border-t-0 sm:border-l border-teal-100 pt-4 sm:pt-0 sm:pl-6 w-full sm:w-auto">
+                                                    <div className="flex flex-col">
+                                                        <div className="text-xs text-ink-500 font-medium mb-1 uppercase tracking-wider">Chọn sai</div>
+                                                        <div className="text-3xl font-extrabold text-danger-500 leading-none">
+                                                            {globalMistakes}
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div className="flex flex-col">
+                                                        <div className="text-xs text-ink-500 font-medium mb-1 uppercase tracking-wider">Tỉ lệ đúng</div>
+                                                        <div className={`text-3xl font-extrabold leading-none ${accuracy >= 80 ? 'text-teal-500' : accuracy >= 50 ? 'text-orange-500' : 'text-danger-500'}`}>
+                                                            {hasStarted ? `${accuracy}%` : '-'}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {hasStarted && (
+                                                <div className="bg-teal-50 px-6 py-3 border-t border-teal-100 flex justify-end">
+                                                    <button onClick={handleReset} className="inline-flex items-center gap-2 text-sm text-teal-700 hover:text-teal-900 font-semibold transition-colors">
+                                                        <Icons.RefreshCw /> Chơi lại từ đầu
+                                                    </button>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Vòng lặp render 12 Bảng */}
+                                <div className="space-y-12">
+                                    {topicsWithScores.map((group, gIdx) => (
+                                        <div key={gIdx} id={`topic-${gIdx}`} className="bg-surface rounded-lg border border-teal-200 overflow-hidden shadow-sm">
+                                            {/* Table Header / Topic Title & Score */}
+                                            <div className="bg-teal-50/70 border-b border-teal-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                                <h2 className="text-xl font-bold text-teal-800 flex items-center gap-2">
+                                                    <span className="w-1.5 h-5 bg-teal-500 rounded-full inline-block shrink-0"></span>
+                                                    {group.topic}
+                                                </h2>
+                                                
+                                                {/* Hiển thị điểm theo chủ đề (Chỉ trong tab Quiz) */}
+                                                {activeTab === 'quiz' && (
+                                                    <div className="flex items-center gap-2 shrink-0">
+                                                        <span className="text-xs font-semibold uppercase text-teal-600 tracking-wide">Đã tìm:</span>
+                                                        <span className={`px-3 py-1 rounded-full text-sm font-bold border ${group.topicScore === group.totalTopicBoth ? 'bg-teal-100 border-teal-300 text-teal-700' : 'bg-surface border-teal-200 text-ink-700'}`}>
+                                                            {group.topicScore} / {group.totalTopicBoth}
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            
+                                            {/* Data Table */}
+                                            <div className="overflow-x-auto">
+                                                <table className="w-full text-left text-sm text-ink-700 min-w-[500px]">
+                                                    <thead className="bg-paper border-b border-teal-100">
+                                                        <tr>
+                                                            <th className="px-6 py-4 font-semibold text-ink-800">Opinion (Quan điểm)</th>
+                                                            <th className="px-6 py-4 font-semibold text-ink-800 w-40 border-l border-teal-100 text-center">
+                                                                {activeTab === 'review' ? 'Đáp án' : 'Là "Both"?'}
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody className="divide-y divide-teal-100">
+                                                        {group.questions.map((q, qIdx) => {
+                                                            const key = `${gIdx}-${qIdx}`;
+                                                            const isSelected = !!answers[key];
+                                                            const isCorrect = isSelected && q.answer === 'Both';
+                                                            const isWrong = isSelected && q.answer !== 'Both';
+
+                                                            // Đổi màu nền hàng dựa trên trạng thái (Quiz tab) hoặc Đáp án (Review tab)
+                                                            let rowClass = "transition-colors ";
+                                                            
+                                                            if (activeTab === 'quiz') {
+                                                                if (isCorrect) rowClass += "bg-teal-50/70";
+                                                                else if (isWrong) rowClass += "bg-danger-50/30";
+                                                                else rowClass += "hover:bg-teal-50/30";
+                                                            } else {
+                                                                if (q.answer === 'Both') rowClass += "bg-teal-50/50";
+                                                            }
+
+                                                            return (
+                                                                <tr key={qIdx} className={rowClass}>
+                                                                    <td className="px-6 py-5 text-base text-ink-800 font-medium align-top leading-relaxed">
+                                                                        {q.opinion}
+                                                                    </td>
+                                                                    <td className="px-6 py-5 border-l border-teal-100 align-top text-center">
+                                                                        {activeTab === 'review' ? (
+                                                                            // Hiển thị đáp án ở Tab Review
+                                                                            <div className={`inline-flex items-center justify-center gap-1.5 font-bold px-3 py-1.5 rounded-md border ${q.answer === 'Both' ? 'text-teal-800 bg-teal-100 border-teal-300' : 'text-ink-500 bg-ink-50 border-ink-200'}`}>
+                                                                                {q.answer === 'Both' && <Icons.Check />} {q.answer}
+                                                                            </div>
+                                                                        ) : (
+                                                                            // Hiển thị Nút chọn ở Tab Quiz
+                                                                            <div className="flex flex-col items-center">
+                                                                                {!isSelected ? (
+                                                                                    <button
+                                                                                        onClick={() => handleSelect(gIdx, qIdx)}
+                                                                                        className="w-full max-w-[120px] py-2 px-3 bg-surface border-2 border-teal-200 text-teal-700 font-semibold rounded-lg hover:bg-teal-50 hover:border-teal-400 active:scale-95 transition-all"
+                                                                                    >
+                                                                                        Chọn
+                                                                                    </button>
+                                                                                ) : (
+                                                                                    <div className="flex flex-col items-center w-full">
+                                                                                        {isCorrect ? (
+                                                                                            <div className="w-full max-w-[120px] py-2 px-3 bg-teal-100 border border-teal-300 text-teal-800 font-bold rounded-lg flex items-center justify-center gap-1 shadow-sm">
+                                                                                                <Icons.Check /> Đúng!
+                                                                                            </div>
+                                                                                        ) : (
+                                                                                            <div className="w-full max-w-[120px] flex flex-col items-center gap-1.5">
+                                                                                                <div className="w-full py-1.5 px-3 bg-danger-100 border border-danger-300 text-danger-800 font-bold rounded-lg flex items-center justify-center gap-1 shadow-sm">
+                                                                                                    <Icons.X /> Sai
+                                                                                                </div>
+                                                                                                <div className="text-xs text-danger-700 font-semibold bg-danger-50 px-2 py-1 rounded border border-danger-100 w-full text-center">
+                                                                                                    Đ.án: {q.answer}
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        )}
+                                                                                    </div>
+                                                                                )}
+                                                                            </div>
+                                                                        )}
+                                                                    </td>
+                                                                </tr>
+                                                            );
+                                                        })}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Nút cuối trang */}
+                                <div className="mt-12 pt-8 border-t border-teal-200 flex justify-center pb-20">
+                                    {activeTab === 'review' ? (
+                                        <button
+                                            onClick={() => handleTabSwitch('quiz')}
+                                            className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-lg font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+                                        >
+                                            <Icons.Target /> Bắt đầu luyện phản xạ
+                                        </button>
+                                    ) : (
+                                        hasStarted && (
+                                            <button
+                                                onClick={handleReset}
+                                                className="bg-ink-800 hover:bg-ink-900 text-white px-8 py-3 rounded-lg font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+                                            >
+                                                <Icons.RefreshCw /> Chơi lại toàn bộ
+                                            </button>
+                                        )
+                                    )}
+                                </div>
+
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
